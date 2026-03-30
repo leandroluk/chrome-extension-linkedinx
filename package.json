@@ -1,0 +1,46 @@
+{
+  "name": "chrome-extension-linkedinx",
+  "version": "1.0.0",
+  "description": "Extract LinkedIn job listings into JSON.",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "lint": "eslint . --fix",
+    "preview": "vite preview"
+  },
+  "author": {
+    "name": "Leandro Santiago Gomes",
+    "email": "leandroluk@gmail.com",
+    "url": "https://www.linkedin.com/in/leandroluk"
+  },
+  "license": "ISC",
+  "packageManager": "pnpm@10.32.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/leandroluk/chrome-extension-linkedinx.git"
+  },
+  "dependencies": {
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.4.0",
+    "@eslint/js": "10.0.1",
+    "@tailwindcss/postcss": "4.2.2",
+    "@tailwindcss/vite": "4.2.2",
+    "@types/chrome": "^0.1.38",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.1.0",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "postcss": "8.5.8",
+    "tailwindcss": "4.2.2",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "8.57.2",
+    "vite": "^8.0.3"
+  }
+}
