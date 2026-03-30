@@ -33,26 +33,26 @@
     "**/.hg": true,
     "**/.DS_Store": true,
     "**/Thumbs.db": true,
-    "infra/local/_generated": true,
-    "infra/local/.terraform": true,
-    "infra/local/.terraform.*": true,
-    "infra/local/terraform.tfstate.*": true
+    "dist/": true,
+    ".chrome-profile/": true,
+    "node_modules/": true
   },
   // #endregion
   // #region eslint
+  "eslint.useFlatConfig": true,
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
   "eslint.enable": true,
   "eslint.format.enable": true,
-  "eslint.useFlatConfig": true,
   "eslint.workingDirectories": [
     {
       "mode": "auto"
     }
   ],
-  // #endregion
-  // #region docker
-  "[dockercompose]": {
-    "editor.formatOnSave": false
-  },
   // #endregion
   // #region git
   "git.inputValidation": false,
@@ -77,14 +77,27 @@
   "typescript.preferences.importModuleSpecifier": "shortest",
   "typescript.suggestionActions.enabled": false,
   "typescript.preferences.quoteStyle": "single",
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
   // #endregion
   // #region css
+  "css.validate": false,
   "css.lint.unknownAtRules": "ignore",
   "[css]": {
     "editor.defaultFormatter": "vscode.css-language-features"
   },
   // #endregion
   // #region tailwindcss
+  "tailwindCSS.experimental.classRegex": [
+    [
+      "clsx\\(([^)]*)\\)",
+      "(?:'|\"|`)([^']*)(?:'|\"|`)"
+    ],
+    [
+      "cn\\(([^)]*)\\)",
+      "(?:'|\"|`)([^']*)(?:'|\"|`)"
+    ]
+  ],
   "tailwindCSS.classAttributes": [
     "class",
     "className",
@@ -103,6 +116,6 @@
     "editor.formatOnSave": false,
     "editor.formatOnPaste": false,
     "editor.formatOnType": false
-  }
+  },
   // #endregion
 }

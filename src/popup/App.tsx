@@ -1,12 +1,7 @@
-import React from 'react';
-import {FeatureMenu} from './components/FeatureMenu/FeatureMenu';
-import {StatusBar} from './components/StatusBar/StatusBar';
-
 export default function App() {
   return (
-    <div style={{width: 320, fontFamily: 'system-ui, sans-serif'}}>
-      <StatusBar />
-      <FeatureMenu />
+    <div className="w-72 p-4">
+      <h1 className="text-lg font-semibold">LinkedIn X</h1>
     </div>
-  );
+  )
 }

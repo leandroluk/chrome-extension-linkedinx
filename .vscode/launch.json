@@ -1,0 +1,51 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "popup",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173/src/popup/index.html",
+      "webRoot": "${workspaceFolder}/src",
+      "sourceMaps": true,
+      "preLaunchTask": "dev"
+    },
+    {
+      "name": "extension",
+      "type": "chrome",
+      "request": "launch",
+      "url": "https://www.linkedin.com/jobs/search",
+      "webRoot": "${workspaceFolder}/src",
+      "sourceMaps": true,
+      "runtimeArgs": [
+        "--load-extension=${workspaceFolder}/dist"
+      ],
+      "userDataDir": "${workspaceFolder}/.chrome-profile",
+      "preLaunchTask": "dev"
+    },
+    {
+      "name": "service-worker",
+      "type": "chrome",
+      "request": "launch",
+      "url": "chrome-extension://",
+      "runtimeExecutable": "stable",
+      "runtimeArgs": [
+        "--remote-debugging-port=9222",
+        "--load-extension=${workspaceFolder}/dist",
+        "--user-data-dir=${workspaceFolder}/.chrome-profile"
+      ],
+      "webRoot": "${workspaceFolder}/src",
+      "sourceMaps": true,
+      "preLaunchTask": "dev"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "debug",
+      "configurations": [
+        "service-worker"
+      ],
+      "preLaunchTask": "dev"
+    }
+  ]
+}
