@@ -41,11 +41,12 @@
   ],
   "compounds": [
     {
-      "name": "debug",
+      "name": "debug:full",
       "configurations": [
+        "extension",
         "service-worker"
       ],
-      "preLaunchTask": "dev"
+      "stopAll": true
     }
   ]
 }
