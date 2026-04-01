@@ -16,6 +16,28 @@
           "endsPattern": "ready in"
         }
       }
+    },
+    {
+      "label": "build",
+      "type": "shell",
+      "command": "pnpm build",
+      "problemMatcher": []
+    },
+    {
+      "label": "build:watch",
+      "type": "shell",
+      "command": "rimraf dist && pnpm build --watch",
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "VITE",
+          "endsPattern": "built in"
+        }
+      }
     }
   ]
 }

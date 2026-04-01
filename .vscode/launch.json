@@ -5,10 +5,10 @@
       "name": "popup",
       "type": "chrome",
       "request": "launch",
-      "url": "http://localhost:5173/src/popup/index.html",
+      "url": "http://localhost:5173/src/index.html",
       "webRoot": "${workspaceFolder}/src",
       "sourceMaps": true,
-      "preLaunchTask": "dev"
+      "preLaunchTask": "dev",
     },
     {
       "name": "extension",
@@ -18,25 +18,20 @@
       "webRoot": "${workspaceFolder}/src",
       "sourceMaps": true,
       "runtimeArgs": [
-        "--load-extension=${workspaceFolder}/dist"
+        "--load-extension=${workspaceFolder}/dist",
+        "--remote-debugging-port=9222"
       ],
       "userDataDir": "${workspaceFolder}/.chrome-profile",
-      "preLaunchTask": "dev"
+      "preLaunchTask": "build:watch"
     },
     {
       "name": "service-worker",
       "type": "chrome",
-      "request": "launch",
-      "url": "chrome-extension://",
-      "runtimeExecutable": "stable",
-      "runtimeArgs": [
-        "--remote-debugging-port=9222",
-        "--load-extension=${workspaceFolder}/dist",
-        "--user-data-dir=${workspaceFolder}/.chrome-profile"
-      ],
+      "request": "attach",
+      "port": 9222,
       "webRoot": "${workspaceFolder}/src",
       "sourceMaps": true,
-      "preLaunchTask": "dev"
+      "targetSelection": "pick"
     }
   ],
   "compounds": [

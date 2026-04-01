@@ -3,13 +3,19 @@ import packageJson from './package.json';
 
 export default defineManifest({
   manifest_version: 3,
-  name: 'LinkedIn X',
+  name: 'LinkedIn Extension',
   version: packageJson.version,
-  description: 'Extract job listings from LinkedIn into JSON.',
+  description: 'LinkedIn extension to ensure you never miss an opportunity.',
   permissions: ['storage', 'tabs', 'scripting', 'unlimitedStorage'],
   host_permissions: ['https://www.linkedin.com/*'],
+  icons: {
+    '16': 'icons/icon-16.png',
+    '32': 'icons/icon-32.png',
+    '48': 'icons/icon-48.png',
+    '128': 'icons/icon-128.png',
+  },
   action: {
-    default_popup: 'src/popup/index.html',
+    default_popup: 'src/index.html',
     default_icon: {
       '16': 'icons/icon-16.png',
       '32': 'icons/icon-32.png',
@@ -17,20 +23,11 @@ export default defineManifest({
       '128': 'icons/icon-128.png',
     },
   },
-  icons: {
-    '16': 'icons/icon-16.png',
-    '32': 'icons/icon-32.png',
-    '48': 'icons/icon-48.png',
-    '128': 'icons/icon-128.png',
-  },
   background: {
-    service_worker: 'src/background/index.ts',
-    type: 'module',
+    service_worker: 'src/worker.ts',
   },
-  content_scripts: [
-    {
-      matches: ['https://www.linkedin.com/jobs/search/*'],
-      js: ['src/content/index.ts'],
-    },
-  ],
+  content_scripts: [{
+    matches: ['https://www.linkedin.com/jobs/search/*'],
+    js: ['src/presentation/content/index.ts'],
+  }],
 });

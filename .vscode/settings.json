@@ -33,7 +33,6 @@
     "**/.hg": true,
     "**/.DS_Store": true,
     "**/Thumbs.db": true,
-    "dist/": true,
     ".chrome-profile/": true,
     "node_modules/": true
   },

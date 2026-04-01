@@ -1,1 +1,0 @@
-console.log('[LinkedInX] Content script loaded.')

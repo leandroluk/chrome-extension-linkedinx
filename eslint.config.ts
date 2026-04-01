@@ -9,6 +9,9 @@ export default defineConfig(
   // globals ignores files
   {ignores: ['dist/', 'node_modules/']},
 
+  // react global settings
+  {settings: {react: {version: '19.0'}}},
+
   // base JS + TS without type-aware (apply to all files)
   js.configs.recommended,
   tseslint.configs.recommended,
@@ -44,9 +47,14 @@ export default defineConfig(
   {
     files: ['src/**/*.{ts,tsx}'],
     plugins: {'react-refresh': reactRefresh},
-    settings: {react: {version: 'detect'}},
+    rules: {},
+  },
+
+  // typescript-eslint
+  {
+    files: ['src/**/*.{ts,tsx}'],
     rules: {
-      'react-refresh/only-export-components': 'warn',
+      '@typescript-eslint/no-unsafe-function-type': 'off',
     },
   },
 )
