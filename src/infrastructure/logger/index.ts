@@ -1,6 +1,6 @@
 export * from './std';
-import {LoggerPort} from '@/domain/_shared/ports/logger';
-import {container} from '@/infrastructure/_shared';
-import {LoggerStdAdapter} from './std/adapter';
+import type {LoggerPort} from '@/domain/_shared/ports/logger';
+import {LoggerStdAdapter} from '@/infrastructure/logger/std';
+import {container} from 'tsyringe';
 
-container.register<LoggerPort>('LoggerPort', () => new LoggerStdAdapter(), true)
+container.registerSingleton<LoggerPort>('LoggerPort', LoggerStdAdapter);

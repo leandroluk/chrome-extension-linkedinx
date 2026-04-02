@@ -1,4 +1,4 @@
-import type {ExtractJobListCommand} from '@/application/job/extract-job-list'
+import type {ExtractJobListCommand} from '@/application'
 import {MessageTypeEnum} from '@/domain/_shared/enums/message-type'
 import type {BrokerPort} from '@/domain/_shared/ports/broker'
 import type {JobEntity} from '@/domain/job/entities/job'
@@ -45,10 +45,10 @@ const StateContext = createContext<ExtractionState | null>(null)
 const ActionsContext = createContext<ExtractionActions | null>(null)
 
 export function ExtractionProvider({
-  broker,
+  brokerPort,
   children,
 }: {
-  broker: BrokerPort
+  brokerPort: BrokerPort
   children: React.ReactNode
 }) {
   const [state, dispatch] = useReducer(reducer, INITIAL)
@@ -56,7 +56,7 @@ export function ExtractionProvider({
   useEffect(() => {
     let unsubscribe: (() => Promise<void>) | null = null
 
-    broker.subscribe(async message => {
+    brokerPort.subscribe(async message => {
       switch (message.type) {
         case MessageTypeEnum.EXTRACTION_PROGRESS: {
           const {current, total} = message.payload as {current: number; total: number}
@@ -79,12 +79,12 @@ export function ExtractionProvider({
     }).then(unsub => {unsubscribe = unsub})
 
     return () => {unsubscribe?.()}
-  }, [broker])
+  }, [brokerPort])
 
   const actions: ExtractionActions = {
     start: (command: ExtractJobListCommand) => {
       dispatch({type: 'START'})
-      broker.publish({
+      brokerPort.publish({
         type: MessageTypeEnum.START_JOB_EXTRACTION,
         payload: {command},
       })

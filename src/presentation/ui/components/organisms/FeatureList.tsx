@@ -1,13 +1,14 @@
+import {Screen} from '@/presentation/ui/screens'
 import type {ComponentProps} from 'react'
 import {FiBriefcase} from 'react-icons/fi'
 import {Button} from '../atoms/Button'
 
 export const FEATURES: Array<{
-  id: string
+  id: Screen
   label: string
   icon: React.ReactNode
 }> = [{
-  id: 'extract-job-list',
+  id: Screen.JOB_SEARCH_FORM,
   label: 'Extrair vagas',
   icon: <FiBriefcase />,
 }]

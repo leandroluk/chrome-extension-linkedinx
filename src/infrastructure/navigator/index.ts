@@ -1,7 +1,6 @@
 export * from './chrome';
+import type {NavigatorPort} from '@/domain/_shared/ports/navigator';
+import {NavigatorChromeAdapter} from '@/infrastructure/navigator/chrome/adapter';
+import {container} from 'tsyringe';
 
-import {NavigatorPort} from '@/domain/_shared/ports';
-import {container} from '@/infrastructure/_shared';
-import {NavigatorChromeAdapter} from './chrome';
-
-container.register<NavigatorPort>('NavigatorPort', () => new NavigatorChromeAdapter(), true)
+container.registerSingleton<NavigatorPort>('NavigatorPort', NavigatorChromeAdapter);

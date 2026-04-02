@@ -24,7 +24,7 @@ export default defineManifest({
     },
   },
   background: {
-    service_worker: 'src/worker.ts',
+    service_worker: 'src/presentation/worker/index.ts',
   },
   content_scripts: [{
     matches: ['https://www.linkedin.com/jobs/search/*'],

@@ -1,10 +1,11 @@
+import {singletonAs} from '@/application/_shared/decorators/use-case'
 import {UseCase} from '@/application/_shared/use-case'
 import {MessageTypeEnum} from '@/domain/_shared/enums/message-type'
 import {BrokerPort} from '@/domain/_shared/ports/broker'
 import {LoggerPort} from '@/domain/_shared/ports/logger'
 import {NavigatorPort} from '@/domain/_shared/ports/navigator'
 import type {JobEntity} from '@/domain/job/entities/job'
-import {Inject, Singleton} from '@/infrastructure/_shared'
+import {inject} from 'tsyringe'
 
 export class ExtractJobListCommand {
   keywords?: string
@@ -23,16 +24,19 @@ export class ScrapePageResult {
   hasNextPage!: boolean
 }
 
-@Singleton('UseCase')
+@singletonAs('ExtractJobListUseCase', 'UseCase')
 export class ExtractJobListUseCase implements UseCase<ExtractJobListCommand, JobEntity[]> {
   private readonly pageLoadTimeoutMs = 8_000
 
   readonly handles = [MessageTypeEnum.START_JOB_EXTRACTION]
 
   constructor(
-    @Inject('BrokerPort') private readonly broker: BrokerPort,
-    @Inject('LoggerPort') private readonly logger: LoggerPort,
-    @Inject('NavigatorPort') private readonly navigator: NavigatorPort,
+    @inject('BrokerPort')
+    private readonly brokerPort: BrokerPort,
+    @inject('LoggerPort')
+    private readonly loggerPort: LoggerPort,
+    @inject('NavigatorPort')
+    private readonly navigatorPort: NavigatorPort,
   ) {}
 
   async execute(command: ExtractJobListCommand): Promise<JobEntity[]> {
@@ -41,20 +45,18 @@ export class ExtractJobListUseCase implements UseCase<ExtractJobListCommand, Job
   }
 
   private async navigate(command: ExtractJobListCommand): Promise<void> {
-    debugger
     const url = this.buildUrl(command)
-    this.logger.info('Navigating to', url)
+    this.loggerPort.info('Navigating to', url)
 
-    await this.navigator.openTab(url)
+    await this.navigatorPort.openTab(url)
 
-    // aguarda o content script sinalizar que está pronto
     await new Promise<void>((resolve, reject) => {
       const timeout = setTimeout(
         () => reject(new Error('Navigation timeout')),
         this.pageLoadTimeoutMs,
       )
 
-      this.broker.subscribe(async message => {
+      this.brokerPort.subscribe(async message => {
         if (message.type === MessageTypeEnum.NAVIGATION_READY) {
           clearTimeout(timeout)
           resolve()
@@ -70,7 +72,7 @@ export class ExtractJobListUseCase implements UseCase<ExtractJobListCommand, Job
     let page = 1
 
     while (hasNextPage) {
-      this.logger.info(`Scraping page ${page}`)
+      this.loggerPort.info(`Scraping page ${page}`)
 
       const result = await this.scrapePage()
       jobs.push(...result.jobs)
@@ -82,18 +84,18 @@ export class ExtractJobListUseCase implements UseCase<ExtractJobListCommand, Job
       }
     }
 
-    this.logger.info(`Total jobs scraped: ${jobs.length}`)
+    this.loggerPort.info(`Total jobs scraped: ${jobs.length}`)
     return jobs
   }
 
   private async scrapePage(): Promise<ScrapePageResult> {
-    return this.broker.publish<undefined, ScrapePageResult>({
+    return this.brokerPort.publish<undefined, ScrapePageResult>({
       type: MessageTypeEnum.SCRAPE_PAGE,
     })
   }
 
   private async goToNextPage(): Promise<void> {
-    await this.broker.publish({type: MessageTypeEnum.GO_TO_NEXT_PAGE})
+    await this.brokerPort.publish({type: MessageTypeEnum.GO_TO_NEXT_PAGE})
     await new Promise(resolve => setTimeout(resolve, 3_000))
   }
 

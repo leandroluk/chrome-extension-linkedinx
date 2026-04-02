@@ -1,28 +1,26 @@
 import type {StoragePort} from '@/domain/_shared/ports/storage'
-import {Singleton} from '@/infrastructure/_shared'
 
-@Singleton('StorageChromeAdapter')
 export class StorageChromeAdapter implements StoragePort {
-  private readonly area: chrome.storage.StorageArea
+  private readonly storageArea: chrome.storage.StorageArea
 
   constructor(area: 'local' | 'sync' = 'local') {
-    this.area = chrome.storage[area]
+    this.storageArea = chrome.storage[area]
   }
 
   async get<T>(key: string): Promise<T | null> {
-    const result = await this.area.get(key)
+    const result = await this.storageArea.get(key)
     return (result[key] as T) ?? null
   }
 
   async set<T>(key: string, value: T): Promise<void> {
-    await this.area.set({[key]: value})
+    await this.storageArea.set({[key]: value})
   }
 
   async remove(key: string): Promise<void> {
-    await this.area.remove(key)
+    await this.storageArea.remove(key)
   }
 
   async clear(): Promise<void> {
-    await this.area.clear()
+    await this.storageArea.clear()
   }
 }

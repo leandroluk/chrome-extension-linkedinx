@@ -33,8 +33,7 @@
     "**/.hg": true,
     "**/.DS_Store": true,
     "**/Thumbs.db": true,
-    ".chrome-profile/": true,
-    "node_modules/": true
+    ".chrome-profile/": true
   },
   // #endregion
   // #region eslint

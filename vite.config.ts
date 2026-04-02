@@ -10,19 +10,32 @@ export default defineConfig({
     react(),
     tailwindcss(),
     crx({manifest}),
+    {
+      name: 'inject-reflect-metadata',
+      enforce: 'pre',
+      transform(code: string, id: string) {
+        if (id.includes('tsyringe/dist')) {
+          return `import 'reflect-metadata';\n${code}`;
+        }
+      }
+    },
+    {
+      name: 'fix-crx-invalid-url-bug',
+      enforce: 'post',
+      renderChunk(code: string) {
+        return code
+          .replace(/"chrome-extension:\/\/invalid\/"/g, '("chrome-extension://" + chrome.runtime.id + "/")')
+          .replace(/'chrome-extension:\/\/invalid\/'/g, '("chrome-extension://" + chrome.runtime.id + "/")');
+      }
+    }
   ],
   resolve: {alias: {'@': path.resolve(__dirname, 'src')}},
-  build: {
-    rolldownOptions: {
-      onwarn(warning, warn) {
-        if (
-          warning.message.includes('rollupOptions') ||
-          warning.message.includes('Unknown input options')
-        ) {
-          return
-        }
-        warn(warning)
-      },
+  server: {
+    port: 5173,
+    strictPort: true,
+    hmr: {
+      port: 5173,
     },
+    origin: 'http://localhost:5173',
   },
 })

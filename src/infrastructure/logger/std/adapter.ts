@@ -1,7 +1,5 @@
 import type {LoggerPort} from '@/domain/_shared/ports/logger'
-import {Singleton} from '@/infrastructure/_shared'
 
-@Singleton('LoggerStdAdapter')
 export class LoggerStdAdapter implements LoggerPort {
   private prefix = `[LinkedInX]`
 

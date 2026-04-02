@@ -36,7 +36,7 @@
   ],
   "compounds": [
     {
-      "name": "debug:full",
+      "name": "debug",
       "configurations": [
         "extension",
         "service-worker"

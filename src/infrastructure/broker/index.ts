@@ -1,7 +1,6 @@
 export * from './chrome';
+import type {BrokerPort} from '@/domain/_shared/ports/broker';
+import {BrokerChromeAdapter} from '@/infrastructure/broker/chrome/adapter';
+import {container} from 'tsyringe';
 
-import {BrokerPort} from '@/domain/_shared/ports/broker';
-import {container} from '@/infrastructure/_shared';
-import {BrokerChromeAdapter} from './chrome';
-
-container.register<BrokerPort>('BrokerPort', () => new BrokerChromeAdapter(), true)
+container.registerSingleton<BrokerPort>('BrokerPort', BrokerChromeAdapter);

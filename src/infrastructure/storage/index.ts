@@ -1,7 +1,6 @@
 export * from './chrome';
+import type {StoragePort} from '@/domain/_shared/ports/storage';
+import {StorageChromeAdapter} from '@/infrastructure/storage/chrome/adapter';
+import {container} from 'tsyringe';
 
-import {StoragePort} from '@/domain/_shared/ports';
-import {container} from '@/infrastructure/_shared';
-import {StorageChromeAdapter} from './chrome';
-
-container.register<StoragePort>('StoragePort', () => new StorageChromeAdapter(), true)
+container.registerSingleton<StoragePort>('StoragePort', StorageChromeAdapter);

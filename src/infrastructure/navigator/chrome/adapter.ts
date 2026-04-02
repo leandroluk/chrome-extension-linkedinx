@@ -1,7 +1,5 @@
 import type {NavigatorPort} from '@/domain/_shared/ports/navigator'
-import {Singleton} from '@/infrastructure/_shared'
 
-@Singleton('NavigatorChromeAdapter')
 export class NavigatorChromeAdapter implements NavigatorPort {
   async openTab(url: string): Promise<number> {
     const tab = await chrome.tabs.create({url, active: true})
